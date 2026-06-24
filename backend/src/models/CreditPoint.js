@@ -8,18 +8,15 @@ const creditPointSchema = new mongoose.Schema(
       required: true,
     },
 
-    jenis_pelanggaran: {
-      type: String,
-      required: true,
+    guru_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Guru",
+      default: null,
     },
 
-    deskripsi: {
-      type: String,
-      required: true,
-    },
-
-    poin: {
-      type: Number,
+    pelanggaran_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Pelanggaran",
       required: true,
     },
 
@@ -28,16 +25,22 @@ const creditPointSchema = new mongoose.Schema(
       default: Date.now,
     },
 
-    input_oleh: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+    catatan: {
+      type: String,
+      default: "",
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
     },
   },
   {
     timestamps: true,
-  },
+  }
 );
 
-const CreditPoint = mongoose.model("CreditPoint", creditPointSchema);
-
-module.exports = CreditPoint;
+module.exports = mongoose.model(
+  "CreditPoint",
+  creditPointSchema
+);

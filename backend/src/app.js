@@ -10,6 +10,9 @@ const kelasRoutes = require("./routes/kelasRoutes");
 const siswaRoutes = require("./routes/siswaRoutes");
 const mataPelajaranRoutes = require("./routes/mataPelajaran");
 const nilaiRoutes = require("./routes/nilai");
+const absensiRoutes = require("./routes/absensiRoutes");
+const pelanggaranRoutes = require("./routes/pelanggaranRoutes");
+const creditPointRoutes = require("./routes/creditPointRoutes");
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -32,7 +35,9 @@ app.use("/api/kelas", kelasRoutes);
 app.use("/api/siswa", siswaRoutes);
 app.use("/api/mapel", mataPelajaranRoutes);
 app.use("/api/nilai", nilaiRoutes);
-app.use("/api/absensi", nilaiRoutes);
+app.use("/api/absensi", absensiRoutes);
+app.use("/api/pelanggaran", pelanggaranRoutes);
+app.use("/api/credit-point", creditPointRoutes);
 
 // Menjalankan server
 app.listen(port, () => {

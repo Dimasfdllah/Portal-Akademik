@@ -14,6 +14,12 @@ const absensiSchema = new mongoose.Schema(
       required: true,
     },
 
+    guru_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Guru",
+      default: null,
+    },
+
     tanggal: {
       type: Date,
       required: true,
@@ -25,7 +31,10 @@ const absensiSchema = new mongoose.Schema(
       required: true,
     },
 
-    semester: Number,
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,
