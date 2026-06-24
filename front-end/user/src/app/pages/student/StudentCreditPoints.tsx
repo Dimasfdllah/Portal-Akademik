@@ -100,12 +100,7 @@ export function StudentCreditPoints() {
       <StudentSidebar activeMenu="Kredit Poin Saya" />
       <div className="ml-64">
         <StudentTopNavbar title="Kredit Poin Saya" />
-        <main className="pt-16 p-6 pb-24">
-          {/* Header */}
-          <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900">Kredit Poin Pelanggaran</h1>
-            <p className="text-gray-600">Pantau dan kelola kredit poin pelanggaran Anda</p>
-          </div>
+        <main className="pt-25 p-6 pb-24">
 
           {/* Summary Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
@@ -133,23 +128,6 @@ export function StudentCreditPoints() {
               </p>
             </Card>
 
-            {/* Monthly Increase */}
-            <Card className="p-6 shadow-sm">
-              <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-red-600" />
-                </div>
-                <TrendingUp className="w-5 h-5 text-red-600" />
-              </div>
-              <h3 className="text-sm text-gray-600 mb-2">Bulan Ini</h3>
-              <div className="flex items-baseline gap-2 mb-2">
-                <p className="text-4xl font-bold text-gray-900">+{monthlyIncrease}</p>
-                <p className="text-sm text-gray-500">poin</p>
-              </div>
-              <p className="text-xs text-red-600 font-medium">
-                Meningkat dari bulan lalu
-              </p>
-            </Card>
 
             {/* Total Violations */}
             <Card className="p-6 shadow-sm">
@@ -169,29 +147,6 @@ export function StudentCreditPoints() {
             </Card>
           </div>
 
-          {/* Category Breakdown */}
-          <Card className="p-6 shadow-sm mb-6">
-            <h3 className="font-semibold text-gray-900 mb-4">Kategori Pelanggaran</h3>
-            <div className="space-y-4">
-              {categoryBreakdown.map((item, index) => (
-                <div key={index}>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-3 h-3 rounded-full ${item.color}`}></div>
-                      <span className="text-sm font-medium text-gray-900">{item.category}</span>
-                      <Badge variant="outline" className="text-xs">{item.count} kasus</Badge>
-                    </div>
-                    <span className="text-sm font-semibold text-gray-900">{item.points} poin</span>
-                  </div>
-                  <Progress 
-                    value={(item.points / totalPoints) * 100} 
-                    className="h-2"
-                  />
-                </div>
-              ))}
-            </div>
-          </Card>
-
           {/* Violations History */}
           <Card className="p-6 shadow-sm">
             {/* Table Header */}
@@ -199,24 +154,6 @@ export function StudentCreditPoints() {
               <div>
                 <h3 className="font-semibold text-gray-900">Riwayat Pelanggaran</h3>
                 <p className="text-sm text-gray-500">Daftar lengkap pelanggaran Anda</p>
-              </div>
-              <div className="flex gap-3 w-full sm:w-auto">
-                <div className="relative flex-1 sm:flex-initial">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <Input
-                    type="text"
-                    placeholder="Cari pelanggaran..."
-                    className="pl-10 w-full sm:w-64"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                  />
-                </div>
-                <Button variant="outline" size="icon">
-                  <Filter className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="icon">
-                  <Download className="w-4 h-4" />
-                </Button>
               </div>
             </div>
 

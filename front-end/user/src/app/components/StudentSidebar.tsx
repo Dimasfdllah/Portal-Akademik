@@ -3,11 +3,8 @@ import {
   Award,
   ClipboardList,
   FileText,
-  Bell,
   User,
-  BookOpen,
   School,
-  LogOut
 } from 'lucide-react';
 import { Link } from 'react-router';
 
@@ -20,8 +17,6 @@ const studentMenuItems = [
   { icon: Award, label: 'Kredit Poin Saya', path: '/kredit-poin' },
   { icon: ClipboardList, label: 'Absensi Saya', path: '/absensi' },
   { icon: FileText, label: 'Nilai Akademik', path: '/nilai' },
-  { icon: BookOpen, label: 'Jadwal Pelajaran', path: '/jadwal' },
-  { icon: Bell, label: 'Pengumuman', path: '/pengumuman' },
   { icon: User, label: 'Profil Saya', path: '/profil' },
 ];
 
@@ -68,15 +63,6 @@ export function StudentSidebar({ activeMenu = 'Dashboard' }: StudentSidebarProps
         </ul>
         
         {/* Logout Button */}
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <button
-            onClick={() => window.location.reload()}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors w-full"
-          >
-            <LogOut className="w-5 h-5" />
-            <span className="text-sm">Keluar</span>
-          </button>
-        </div>
       </nav>
 
       {/* Student Info Footer */}

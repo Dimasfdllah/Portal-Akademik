@@ -2,11 +2,13 @@ import { createBrowserRouter, Navigate } from 'react-router';
 import { StudentDashboard } from './pages/student/StudentDashboard';
 import { StudentCreditPoints } from './pages/student/StudentCreditPoints';
 import { StudentProfile } from './pages/student/StudentProfile';
+import  Absensi  from './pages/Absensi';
+import  NilaiAkademik  from './pages/NilaiAkademik';
 import { ComingSoonStudent } from './pages/student/ComingSoonStudent';
 
 // Student wrapper components for ComingSoon pages
-const StudentAbsensiPage = () => <ComingSoonStudent title="Absensi Saya" activeMenu="Absensi Saya" />;
-const StudentNilaiPage = () => <ComingSoonStudent title="Nilai Akademik" activeMenu="Nilai Akademik" />;
+// const StudentAbsensiPage = () => <ComingSoonStudent title="Absensi Saya" activeMenu="Absensi Saya" />;
+// const StudentNilaiPage = () => <ComingSoonStudent title="Nilai Akademik" activeMenu="Nilai Akademik" />;
 const StudentJadwalPage = () => <ComingSoonStudent title="Jadwal Pelajaran" activeMenu="Jadwal Pelajaran" />;
 const StudentPengumumanPage = () => <ComingSoonStudent title="Pengumuman" activeMenu="Pengumuman" />;
 
@@ -21,11 +23,11 @@ export const router = createBrowserRouter([
   },
   {
     path: '/absensi',
-    element: <StudentAbsensiPage />,
+    element: <Absensi />,
   },
   {
     path: '/nilai',
-    element: <StudentNilaiPage />,
+    element: <NilaiAkademik />,
   },
   {
     path: '/jadwal',

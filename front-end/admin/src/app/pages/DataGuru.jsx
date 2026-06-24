@@ -139,8 +139,32 @@ export function DataGuru() {
     setShowModal(true);
   };
  
+  const handleViewGuru = (teacher) => {
+    setModalType('view');
+    setCurrentTeacher(teacher);
+    setFormData({
+      nip: teacher.nip || '',
+      nama: teacher.nama || '',
+      jenisKelamin: teacher.jenisKelamin || 'Laki-laki',
+      agama: teacher.agama || '',
+      tempatLahir: teacher.tempatLahir || '',
+      tanggalLahir: teacher.tanggalLahir || '',
+      email: teacher.email || '',
+      kelas: teacher.kelas || '',
+      nomorTelepon: teacher.nomorTelepon || '',
+      status: teacher.status || 'Tetap',
+      tanggalMulaiBekerja: teacher.tanggalMulaiBekerja || '',
+      pengalamanMengajar: teacher.pengalamanMengajar || '',
+      bidangStudi: teacher.bidangStudi || '',
+      jabatan: teacher.jabatan || '',
+      alamat: teacher.alamat || ''
+    });
+    setShowModal(true);
+  };
+
   const closeModal = () => {
     setShowModal(false);
+    setCurrentTeacher(null);
   };
  
   const handleInputChange = (e) => {
@@ -150,6 +174,7 @@ export function DataGuru() {
  
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (modalType === 'add') {
       const newTeacher = { ...formData, id: Date.now() };
       setTeachers(prev => [...prev, newTeacher]);
@@ -169,25 +194,7 @@ export function DataGuru() {
     }
   };
  
-  const handleView = (teacher) => {
-    alert(`📋 Detail Guru
- 
-NIP                  : ${teacher.nip}
-Nama                 : ${teacher.nama}
-Jenis Kelamin        : ${teacher.jenisKelamin}
-Agama                : ${teacher.agama || '-'}
-Tempat Lahir         : ${teacher.tempatLahir || '-'}
-Tanggal Lahir        : ${teacher.tanggalLahir || '-'}
-Email                : ${teacher.email || '-'}
-Kelas                : ${teacher.kelas || '-'}
-Status               : ${teacher.status}
-Bidang Studi         : ${teacher.bidangStudi}
-Jabatan              : ${teacher.jabatan}
-Tanggal Mulai Kerja  : ${teacher.tanggalMulaiBekerja || '-'}
-Pengalaman Mengajar  : ${teacher.pengalamanMengajar || '-'}
-Alamat               : ${teacher.alamat || '-'}`);
-  };
- 
+
   return (
 <div className="min-h-screen bg-gray-50">
 <Sidebar activeMenu="Data Guru" />
@@ -309,7 +316,7 @@ Alamat               : ${teacher.alamat || '-'}`);
 <td className="px-6 py-4 text-gray-600">{teacher.jenisKelamin}</td>
 <td className="px-6 py-4">
 <div className="flex items-center justify-center gap-1">
-<button onClick={() => handleView(teacher)} className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Lihat Detail">
+<button onClick={() => handleViewGuru(teacher)} className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Lihat Detail">
 <Eye className="w-4 h-4" />
 </button>
 <button onClick={() => openEditModal(teacher)} className="p-2 text-gray-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors" title="Edit">
@@ -488,7 +495,7 @@ Alamat               : ${teacher.alamat || '-'}`);
 <button type="button" onClick={closeModal} className="px-8 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg transition-colors">
                 Batal
 </button>
-<button type="submit" className="px-8 py-2.5 bg-gray-700 hover:bg-gray-800 text-white font-medium rounded-lg transition-colors">
+<button type="submit" onClick={handleSubmit} className="px-8 py-2.5 bg-gray-700 hover:bg-gray-800 text-white font-medium rounded-lg transition-colors">
                 Simpan
 </button>
 </div>
@@ -500,3 +507,4 @@ Alamat               : ${teacher.alamat || '-'}`);
 </div>
   );
 }
+export default DataGuru;

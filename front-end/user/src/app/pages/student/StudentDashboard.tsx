@@ -16,21 +16,6 @@ import {
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 
-// Mock data for charts
-const monthlyViolationsData = [
-  { month: 'Jan', poin: 5 },
-  { month: 'Feb', poin: 8 },
-  { month: 'Mar', poin: 12 },
-  { month: 'Apr', poin: 6 },
-];
-
-const attendanceData = [
-  { month: 'Jan', hadir: 95, izin: 3, sakit: 2 },
-  { month: 'Feb', hadir: 92, izin: 5, sakit: 3 },
-  { month: 'Mar', hadir: 98, izin: 2, sakit: 0 },
-  { month: 'Apr', hadir: 88, izin: 8, sakit: 4 },
-];
-
 // Recent violations data
 const recentViolations = [
   {
@@ -180,64 +165,6 @@ export function StudentDashboard() {
             </Card>
           </div>
 
-          {/* Charts Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            {/* Credit Points Trend */}
-            <Card className="p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="font-semibold text-gray-900">Trend Kredit Poin</h3>
-                  <p className="text-sm text-gray-500">4 Bulan Terakhir</p>
-                </div>
-                <AlertTriangle className="w-5 h-5 text-orange-600" />
-              </div>
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={monthlyViolationsData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
-                  <Tooltip />
-                  <Bar dataKey="poin" fill="#f97316" radius={[8, 8, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </Card>
-
-            {/* Attendance Trend */}
-            <Card className="p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="font-semibold text-gray-900">Trend Kehadiran</h3>
-                  <p className="text-sm text-gray-500">4 Bulan Terakhir</p>
-                </div>
-                <ClipboardList className="w-5 h-5 text-blue-600" />
-              </div>
-              <ResponsiveContainer width="100%" height={250}>
-                <LineChart data={attendanceData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
-                  <Tooltip />
-                  <Line type="monotone" dataKey="hadir" stroke="#3b82f6" strokeWidth={2} />
-                  <Line type="monotone" dataKey="izin" stroke="#f59e0b" strokeWidth={2} />
-                  <Line type="monotone" dataKey="sakit" stroke="#ef4444" strokeWidth={2} />
-                </LineChart>
-              </ResponsiveContainer>
-              <div className="flex gap-4 mt-4 justify-center">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-                  <span className="text-xs text-gray-600">Hadir</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                  <span className="text-xs text-gray-600">Izin</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <span className="text-xs text-gray-600">Sakit</span>
-                </div>
-              </div>
-            </Card>
-          </div>
 
           {/* Recent Data Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
@@ -272,7 +199,7 @@ export function StudentDashboard() {
             <Card className="p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-gray-900">Nilai Terbaru</h3>
-                <Link to="/nilai" className="text-sm text-blue-600 hover:underline">
+                <Link to="http://localhost:5174/nilai" className="text-sm text-blue-600 hover:underline">
                   Lihat Semua
                 </Link>
               </div>
@@ -297,57 +224,6 @@ export function StudentDashboard() {
               </div>
             </Card>
           </div>
-
-          {/* Announcements Section */}
-          <Card className="p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-gray-900">Pengumuman Terbaru</h3>
-              <Link to="/pengumuman" className="text-sm text-blue-600 hover:underline">
-                Lihat Semua
-              </Link>
-            </div>
-            <div className="space-y-3">
-              {announcements.map((announcement) => (
-                <div key={announcement.id} className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                    announcement.type === 'important' ? 'bg-red-100' :
-                    announcement.type === 'warning' ? 'bg-yellow-100' : 'bg-blue-100'
-                  }`}>
-                    {announcement.type === 'important' ? (
-                      <AlertTriangle className={`w-5 h-5 ${
-                        announcement.type === 'important' ? 'text-red-600' : 'text-blue-600'
-                      }`} />
-                    ) : (
-                      <Calendar className={`w-5 h-5 ${
-                        announcement.type === 'warning' ? 'text-yellow-600' : 'text-blue-600'
-                      }`} />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h4 className="text-sm font-medium text-gray-900">{announcement.title}</h4>
-                      <Badge 
-                        variant="outline" 
-                        className={`text-xs ${
-                          announcement.type === 'important' ? 'border-red-300 text-red-700' :
-                          announcement.type === 'warning' ? 'border-yellow-300 text-yellow-700' :
-                          'border-blue-300 text-blue-700'
-                        }`}
-                      >
-                        {announcement.type === 'important' ? 'Penting' : 
-                         announcement.type === 'warning' ? 'Peringatan' : 'Info'}
-                      </Badge>
-                    </div>
-                    <p className="text-sm text-gray-600 mb-2">{announcement.content}</p>
-                    <div className="flex items-center gap-1 text-xs text-gray-500">
-                      <Clock className="w-3 h-3" />
-                      <span>{announcement.date}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
         </main>
       </div>
     </div>
