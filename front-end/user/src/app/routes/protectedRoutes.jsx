@@ -1,0 +1,34 @@
+import { Navigate } from "react-router";
+
+export default function ProtectedRoute({
+  children,
+  allowedRoles,
+}) {
+  const user = JSON.parse(
+    localStorage.getItem("user")
+  );
+
+  if (!user) {
+    return (
+      <Navigate
+        to="/"
+        replace
+      />
+    );
+  }
+
+  if (
+    !allowedRoles.includes(
+      user.role
+    )
+  ) {
+    return (
+      <Navigate
+        to="/dashboard-siswa"
+        replace
+      />
+    );
+  }
+
+  return children;
+}
